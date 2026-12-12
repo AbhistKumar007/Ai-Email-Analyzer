@@ -1,0 +1,26 @@
+
+subject,body,category
+"Meeting tomorrow","Let's discuss the project tomorrow morning",Important
+"Assignment deadline","Submit your assignment before Friday",Important
+"Job interview","Your interview is scheduled for Monday",Important
+"Urgent project update","Please complete the project today",Important
+"Exam schedule","Your examination starts next week",Important
+"Project meeting","We need to review the project progress",Important
+"Hello friend","How are you doing today",Personal
+"Weekend plan","Let's meet this weekend",Personal
+"Family dinner","We are planning dinner tonight",Personal
+"Birthday wishes","Happy birthday have a wonderful day",Personal
+"How are you","Hope everything is going well",Personal
+"Photo sharing","I have shared some pictures with you",Personal
+"Big sale","Get 50 percent discount today",Promotions
+"Special offer","Buy now and enjoy amazing offers",Promotions
+"Shopping discount","Use this coupon for extra savings",Promotions
+"Limited time offer","Grab this exclusive deal today",Promotions
+"Festival sale","Enjoy exciting shopping discounts",Promotions
+"New collection","Explore our latest fashion collection",Promotions
+"You won a lottery","Claim your free prize money now",Spam
+"Free money","You have won free cash congratulations",Spam
+"Claim your reward","Click here to collect your reward",Spam
+"Lottery winner","You are selected as a lucky winner",Spam
+"Earn money fast","Make money quickly with no investment",Spam
+"Congratulations winner","You have won a free gift card",Spam
