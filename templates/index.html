@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailGuard AI | Security Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h2>MailGuard <span>AI</span></h2>
+                        <small>EMAIL SECURITY</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-heading">GENERAL</p>
+                <nav class="navigation">
+                    <a href="#dashboard" class="nav-link active">
+                        <i class="fa-solid fa-grid-2"></i>
+                        Dashboard
+                    </a>
+                    <a href="#emails" class="nav-link">
+                        <i class="fa-solid fa-envelope"></i>
+                        All Emails
+                    </a>
+                    <a href="#analyzer" class="nav-link">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        AI Analyzer
+                    </a>
+                    <a href="#threats" class="nav-link">
+                        <i class="fa-solid fa-shield-virus"></i>
+                        Threat Detection
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-heading">PREFERENCES</p>
+                <nav class="navigation">
+                    <a href="#settings" class="nav-link">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="engine-card">
+                    <div class="engine-header">
+                        <span class="status-dot pulse"></span>
+                        <strong>Protection Active</strong>
+                    </div>
+                    <p>AI email security engine is ready to analyze your messages.</p>
+                    <div class="engine-meta">
+                        <span><i class="fa-solid fa-lock"></i> Secure</span>
+                        <span><i class="fa-solid fa-bolt"></i> AI Powered</span>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="avatar">AG</div>
+                    <div class="profile-info">
+                        <strong>My Workspace</strong>
+                        <small>Personal Account</small>
+                    </div>
+                    <button class="profile-action" type="button" title="Workspace">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                </div>
+
+            </div>
+        </aside>
+
+
+        <!-- WORKSPACE -->
+        <div class="workspace">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <div>
+                        <div class="breadcrumb">
+                            <span>Workspace</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <span class="breadcrumb-current">Overview</span>
+                        </div>
+                        <h1>Security Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search dashboard..." disabled>
+                    </div>
+
+                    <div class="system-badge">
+                        <span class="status-dot pulse"></span>
+                        System Online
+                    </div>
+
+                    <button class="icon-button" type="button" title="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="alert-dot"></span>
+                    </button>
+
+                    <div class="avatar">AG</div>
+                </div>
+
+            </header>
+
+
+            <!-- MAIN DASHBOARD -->
+            <main class="main-content" id="dashboard">
+
+                <!-- STATISTICS -->
+                <section class="stats-grid">
+
+                    <div class="stat-card stat-blue">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Emails</span>
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value-row">
+                            <h2 id="totalEmails">0</h2>
+                            <span class="stat-chip neutral">ALL</span>
+                        </div>
+
+                        <p class="stat-foot">Total analyzed emails</p>
+                        <div class="stat-progress"><span style="width:75%"></span></div>
+                    </div>
+
+
+                    <div class="stat-card stat-purple">
+                        <div class="stat-header">
+                            <span class="stat-label">Important Emails</span>
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value-row">
+                            <h2 id="importantEmails">0</h2>
+                            <span class="stat-chip purple-chip">PRIORITY</span>
+                        </div>
+
+                        <p class="stat-foot">Priority messages</p>
+                        <div class="stat-progress"><span style="width:65%"></span></div>
+                    </div>
+
+
+                    <div class="stat-card stat-orange">
+                        <div class="stat-header">
+                            <span class="stat-label">Promotions</span>
+                            <div class="stat-icon orange">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value-row">
+                            <h2 id="promotionEmails">0</h2>
+                            <span class="stat-chip orange-chip">MARKETING</span>
+                        </div>
+
+                        <p class="stat-foot">Marketing emails</p>
+                        <div class="stat-progress"><span style="width:45%"></span></div>
+                    </div>
+
+
+                    <div class="stat-card stat-red">
+                        <div class="stat-header">
+                            <span class="stat-label">Spam Emails</span>
+                            <div class="stat-icon red">
+                                <i class="fa-solid fa-shield-virus"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-value-row">
+                            <h2 id="spamEmails">0</h2>
+                            <span class="stat-chip red-chip">SPAM</span>
+                        </div>
+
+                        <p class="stat-foot">Unwanted messages</p>
+                        <div class="stat-progress"><span style="width:30%"></span></div>
+                    </div>
+
+                </section>
+
+
+                <!-- ANALYTICS -->
+                <section class="dashboard-grid">
+
+                    <div class="panel analytics-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <div class="heading-title-row">
+                                    <h3>Email Intelligence</h3>
+                                    <span class="panel-label">LIVE ANALYTICS</span>
+                                </div>
+                                <p>Real-time email classification analytics</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="emailChart"></canvas>
+                        </div>
+
+                        <div class="category-strip">
+                            <div class="cat-mini">
+                                <span class="dot dot-purple"></span>
+                                Important
+                                <strong id="importantEmailsMini">0</strong>
+                            </div>
+                            <div class="cat-mini">
+                                <span class="dot dot-blue"></span>
+                                Personal
+                                <strong id="personalEmailsMini">0</strong>
+                            </div>
+                            <div class="cat-mini">
+                                <span class="dot dot-orange"></span>
+                                Promotions
+                                <strong id="promotionsMini">0</strong>
+                            </div>
+                            <div class="cat-mini">
+                                <span class="dot dot-red"></span>
+                                Spam
+                                <strong id="spamEmailsMini">0</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- THREAT PROTECTION -->
+                    <div class="panel protection-panel" id="threats">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Threat Protection</h3>
+                                <p>Email security monitoring</p>
+                            </div>
+                            <i class="fa-solid fa-shield-halved accent-icon"></i>
+                        </div>
+
+                        <div class="donut-wrapper">
+                            <div class="donut-chart">
+                                <canvas id="threatChart"></canvas>
+
+                                <div class="donut-center">
+                                    <strong id="threatPercentage">0%</strong>
+                                    <small>Threats</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="threat-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot safe"></span>
+                                Safe Emails
+                                <strong id="safeEmails">0</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot danger"></span>
+                                Risky Emails
+                                <strong id="riskyEmails">0</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="threat-metrics">
+                            <div class="threat-stat">
+                                <span>Detected risky emails</span>
+                                <strong id="phishingEmails">0</strong>
+                            </div>
+
+                            <div class="threat-stat">
+                                <span>High-risk emails</span>
+                                <strong id="highRiskEmails">0</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AI ANALYZER -->
+                <section class="panel analyzer-panel" id="analyzer">
+
+                    <div class="panel-heading">
+                        <div>
+                            <div class="heading-title-row">
+                                <h3>
+                                    <i class="fa-solid fa-wand-magic-sparkles accent-icon"></i>
+                                    AI Email Analyzer
+                                </h3>
+                                <span class="ai-badge">AI POWERED</span>
+                            </div>
+                            <p>Analyze an email for category and phishing threats.</p>
+                        </div>
+                    </div>
+
+                    <div class="analyzer-layout">
+
+                        <div class="analyzer-form">
+
+                            <form id="analyzeForm" onsubmit="event.preventDefault(); analyzeEmail();">
+
+                                <div class="form-row">
+
+                                    <div class="form-group">
+                                        <label for="sender">Sender Email</label>
+                                        <div class="input-icon-wrap">
+                                            <i class="fa-solid fa-at"></i>
+                                            <input type="email" id="sender" placeholder="example@email.com">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="subject">Email Subject <span class="required">*</span></label>
+                                        <div class="input-icon-wrap">
+                                            <i class="fa-solid fa-heading"></i>
+                                            <input type="text" id="subject" placeholder="Enter email subject" required>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="body">Email Content <span class="required">*</span></label>
+                                    <textarea id="body" rows="6" placeholder="Paste your email content here..."
+                                        required></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="analyze-button">
+                                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                        Analyze Email
+                                    </button>
+
+                                    <button type="reset" class="secondary-button">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                        Clear
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+
+
+                        <!-- ANALYSIS RESULT -->
+                        <div class="verdict-pane">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Analysis Verdict</h3>
+                                    <p>AI-powered security assessment</p>
+                                </div>
+                                <i class="fa-solid fa-microchip accent-icon"></i>
+                            </div>
+
+                            <div id="result" class="analysis-result">
+
+                                <div class="verdict-placeholder">
+                                    <div class="verdict-placeholder-icon">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <h4>Ready to Analyze</h4>
+                                    <p>Submit an email to view its classification and security assessment.</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENT EMAILS -->
+                <section class="panel emails-panel" id="emails">
+
+                    <div class="panel-heading table-heading">
+                        <div>
+                            <h3>Recent Emails</h3>
+                            <p>Your analyzed email activity</p>
+                        </div>
+
+                        <div class="table-controls">
+                            <span class="table-count-pill">EMAIL ACTIVITY</span>
+
+                            <button class="refresh-button" type="button" onclick="loadEmails()">
+                                <i class="fa-solid fa-rotate"></i>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="email-table-wrapper">
+
+                        <table class="email-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Sender</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Risk Level</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="emailList">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        No analyzed emails yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="footer">
+                    <span>© 2026 MailGuard AI</span>
+                    <span>AI-Powered Email Security Platform</span>
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

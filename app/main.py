@@ -1,50 +1,79 @@
 
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
 from app.email_parser import parse_email
-from app.classifier import classify_email
 from app.phishing_detector import detect_phishing
 from app.database import init_db, save_email, get_all_emails
 from app.ml_model import predict_email
+
+
+# Project directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# FastAPI application
 app = FastAPI(
     title="AI Email Manager",
-    description="Backend API for email classification and phishing detection",
+    description="AI Email Classification and Phishing Detection",
     version="1.0.0"
+)
+
+# Static files configuration
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
+
+# HTML templates configuration
+templates = Jinja2Templates(
+    directory=BASE_DIR / "templates"
 )
 
 # Initialize database
 init_db()
 
 
+# Dashboard homepage
 @app.get("/")
-def home():
-    return {
-        "message": "AI Email Manager API is running!"
-    }
+def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={}
+    )
 
 
+# Get all analyzed emails
 @app.get("/emails")
 def get_emails():
     return get_all_emails()
 
 
+# Analyze an email
 @app.post("/analyze")
 def analyze_email(email: dict):
-   #parse email
+
     parsed_email = parse_email(email)
-#predict category using ml
+
     category = predict_email(
         parsed_email["subject"],
         parsed_email["body"]
     )
-#detect phishing
+
     phishing_result = detect_phishing(parsed_email)
-# save email in database
-    save_email(parsed_email, category, phishing_result)
 
+    save_email(
+        parsed_email,
+        category,
+        phishing_result
+    )
 
-# return response
     return {
-        "message": "Email analyzed and saved successfully!",
+        "message": "Email analyzed successfully!",
         "email": parsed_email,
         "category": category,
         "phishing_analysis": phishing_result
