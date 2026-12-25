@@ -61,6 +61,7 @@ AI-Email-Manager/
 │   └── images/
 │
 ├── templates/
+│   ├──html/
 ├── tests/
 │
 ├── .env
